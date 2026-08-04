@@ -1,0 +1,12 @@
+FROM node:18-alpine
+
+WORKDIR /app
+
+# In development, we rely on the bind mount and install inside the container
+# But for first run, we'll just run npm install on whatever is there.
+# Alternatively, since we bind mount node_modules as a volume in docker-compose,
+# we need to make sure package.json is here.
+COPY package*.json ./
+RUN npm install
+
+CMD ["npm", "run", "dev"]
