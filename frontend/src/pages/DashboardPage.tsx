@@ -1,3 +1,4 @@
+import '../dashboard.css';
 import type { DashboardData } from '../lib/types';
 import { firstName, relativeDay, shortDate } from '../lib/format';
 import { ProjectStatusChip } from '../components/StatusChip';
@@ -106,7 +107,7 @@ export function DashboardPage({ data, query }: DashboardPageProps) {
 
           {projects.length === 0 ? (
             <div className="table-empty">
-              <p>No projects match &ldquo;{query}&rdquo;.</p>
+              <p className="table-empty-title">No projects match &ldquo;{query}&rdquo;.</p>
               <p className="table-empty-sub">Try a different term, or clear the search.</p>
             </div>
           ) : (
@@ -116,7 +117,7 @@ export function DashboardPage({ data, query }: DashboardPageProps) {
                   <tr>
                     <th scope="col">Project</th>
                     <th scope="col">Status</th>
-                    <th scope="col">Deadline</th>
+                    <th scope="col" className="deadline-col">Deadline</th>
                     <th scope="col">Progress</th>
                   </tr>
                 </thead>
@@ -132,7 +133,7 @@ export function DashboardPage({ data, query }: DashboardPageProps) {
                         <td>
                           <ProjectStatusChip status={p.status} />
                         </td>
-                        <td>
+                        <td className="deadline-col">
                           <span className="deadline">
                             <IconCalendar width={14} height={14} />
                             <span>{shortDate(p.deadline)}</span>

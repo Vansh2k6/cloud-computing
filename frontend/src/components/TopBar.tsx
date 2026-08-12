@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import type { DashboardData } from '../lib/types';
 import { initials } from '../lib/format';
 import { navigate } from '../lib/router';
@@ -8,9 +8,11 @@ interface TopBarProps {
   data: DashboardData | null;
   query: string;
   onQuery: (q: string) => void;
+  /** External ref so the app can focus search via the "/" shortcut. */
+  inputRef?: RefObject<HTMLInputElement | null>;
 }
 
-export function TopBar({ data, query, onQuery }: TopBarProps) {
+export function TopBar({ data, query, onQuery, inputRef }: TopBarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [bellOpen, setBellOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -56,6 +58,7 @@ export function TopBar({ data, query, onQuery }: TopBarProps) {
           <span className="visually-hidden">Search projects and tasks</span>
           <input
             type="search"
+            ref={inputRef}
             value={query}
             onChange={(e) => onQuery(e.target.value)}
             placeholder="Search projects and tasks"
@@ -76,7 +79,7 @@ export function TopBar({ data, query, onQuery }: TopBarProps) {
             <span className="icon-dot" aria-hidden="true" />
           </button>
           {bellOpen && (
-            <div className="pop" role="menu" aria-label="Notifications">
+            <div className="pop" aria-label="Notifications">
               <div className="pop-empty">
                 <span className="pop-empty-icon">
                   <IconCheck width={18} height={18} />

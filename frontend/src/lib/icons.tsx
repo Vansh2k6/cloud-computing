@@ -115,6 +115,35 @@ export function IconPlus(p: IconProps) {
   );
 }
 
+export function IconEdit(p: IconProps) {
+  return (
+    <Icon {...p}>
+      <path d="M4.5 19.5h15" />
+      <path d="m14.6 5.4 4 4" />
+      <path d="M13.5 6.5a2.4 2.4 0 0 1 4 4L8.5 19.5l-4.6 1 1-4.6 8.6-9.4Z" />
+    </Icon>
+  );
+}
+
+export function IconTrash(p: IconProps) {
+  return (
+    <Icon {...p}>
+      <path d="M4.5 6.5h15" />
+      <path d="M9 6.5V4.8A1.3 1.3 0 0 1 10.3 3.5h3.4A1.3 1.3 0 0 1 15 4.8v1.7" />
+      <path d="M6.5 6.5 7.3 19a2 2 0 0 0 2 1.9h5.4a2 2 0 0 0 2-1.9l.8-12.5" />
+      <path d="M10 10.5v6M14 10.5v6" />
+    </Icon>
+  );
+}
+
+export function IconX(p: IconProps) {
+  return (
+    <Icon {...p}>
+      <path d="m6.5 6.5 11 11M17.5 6.5l-11 11" />
+    </Icon>
+  );
+}
+
 export function IconClock(p: IconProps) {
   return (
     <Icon {...p}>
@@ -163,6 +192,44 @@ export function IconShield(p: IconProps) {
     <Icon {...p}>
       <path d="M12 3.5 5 6.2v5.1c0 4.4 3 7.5 7 9.2 4-1.7 7-4.8 7-9.2V6.2l-7-2.7Z" />
       <path d="m9 12 2.1 2.1L15.5 10" />
+    </Icon>
+  );
+}
+
+/** Hollow circle — “to do” status, subtask affordance. */
+export function IconCircle(p: IconProps) {
+  return (
+    <Icon {...p}>
+      <circle cx="12" cy="12" r="8.2" />
+    </Icon>
+  );
+}
+
+/** Tag — task label affordance. */
+export function IconTag(p: IconProps) {
+  return (
+    <Icon {...p}>
+      <path d="M3.5 12.5V5.5A2 2 0 0 1 5.5 3.5h7l8 8-8 8-9-7Z" />
+      <circle cx="7.8" cy="8.2" r="0.5" fill="currentColor" />
+    </Icon>
+  );
+}
+
+/** Three ascending signal bars — priority affordance. */
+export function IconPriority(p: IconProps) {
+  return (
+    <Icon {...p}>
+      <path d="M6 17v-4M12 17V9M18 17V5" />
+    </Icon>
+  );
+}
+
+/** Hourglass — time estimate affordance. */
+export function IconHourglass(p: IconProps) {
+  return (
+    <Icon {...p}>
+      <path d="M6.5 3.5h11M6.5 20.5h11" />
+      <path d="M7 3.5v3.8a3 3 0 0 0 1 2.2l3.4 2.5-3.4 2.5a3 3 0 0 0-1 2.2v3.8M17 3.5v3.8a3 3 0 0 1-1 2.2l-3.4 2.5 3.4 2.5a3 3 0 0 1 1 2.2v3.8" />
     </Icon>
   );
 }

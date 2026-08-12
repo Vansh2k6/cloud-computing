@@ -1,122 +1,103 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import './App.css';
+import { Sidebar } from './components/Sidebar';
+import { TopBar } from './components/TopBar';
+import { DashboardPage } from './pages/DashboardPage';
+import { ProjectsPage } from './pages/ProjectsPage';
+import { TasksPage } from './pages/TasksPage';
+import { StubPage, type StubMeta } from './pages/StubPage';
+import { getDashboard } from './lib/api';
+import { useHashRoute, type RouteId } from './lib/router';
+import type { DashboardData } from './lib/types';
+import { IconSettings, IconUsers } from './lib/icons';
 
-function App() {
-  const [count, setCount] = useState(0)
+// The three.js orb is decorative and below the fold of the skeleton's needs,
+// so it loads lazily — the 700 kB+ chunk never blocks first paint.
+const AmbientBackground = lazy(() =>
+  import('./components/AmbientBackground').then((m) => ({ default: m.AmbientBackground })),
+);
+
+/**
+ * Phases 2–4a: Dashboard, Projects, and Tasks routes are live. Team and
+ * Settings still render honest "ships in Phase N" placeholders.
+ */
+const STUB_META: Record<Exclude<RouteId, 'dashboard' | 'projects' | 'tasks'>, StubMeta> = {
+  team: {
+    title: 'Team',
+    sub: 'The people inside this workspace and the roles they hold.',
+    phase: '4',
+    coming: 'Member directory, role badges, and the invite flow.',
+    icon: <IconUsers width={26} height={26} />,
+  },
+  settings: {
+    title: 'Settings',
+    sub: 'Workspace details, roles, and security controls.',
+    phase: '4',
+    coming: 'Workspace settings, role management, and tenant security notes.',
+    icon: <IconSettings width={26} height={26} />,
+  },
+};
+
+export default function App() {
+  const route = useHashRoute();
+  const [data, setData] = useState<DashboardData | null>(null);
+  const [query, setQuery] = useState('');
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  // Load shell data (workspace name + current user). Falls back to clearly
+  // labeled demo data when the backend isn't reachable yet.
+  useEffect(() => {
+    let alive = true;
+    getDashboard().then((d) => {
+      if (alive) setData(d);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  // "/" focuses search from anywhere — unless the user is already typing
+  // (or composing text via an IME, where "/" may be a transient keystroke).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== '/' || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT')
+      ) {
+        return;
+      }
+      e.preventDefault();
+      searchRef.current?.focus();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="shell">
+      <Suspense fallback={null}>
+        <AmbientBackground />
+      </Suspense>
+      <Sidebar current={route} userName={data?.currentUser.name ?? 'Team member'} />
 
-      <div className="ticks"></div>
+      <div className="shell-main">
+        <TopBar data={data} query={query} onQuery={setQuery} inputRef={searchRef} />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        <main className="shell-content" id="main">
+          {/* key={route} remounts so each route gets its enter animation */}
+          {route === 'dashboard' ? (
+            <DashboardPage key="dashboard" data={data} query={query} />
+          ) : route === 'projects' ? (
+            <ProjectsPage key="projects" data={data} query={query} />
+          ) : route === 'tasks' ? (
+            <TasksPage key="tasks" data={data} query={query} />
+          ) : (
+            <StubPage key={route} meta={STUB_META[route]} />
+          )}
+        </main>
+      </div>
+    </div>
+  );
 }
-
-export default App

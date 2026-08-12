@@ -1,0 +1,385 @@
+/* ============================================================
+   Phase 2 — Main dashboard.
+   Metric cards, recent-projects table, task-status bar, team
+   strip. Same tokens as the shell (index.css); DESIGN.md: white
+   cards, hairline borders, one lime accent used sparingly.
+   ============================================================ */
+
+/* ---------- Metric cards ---------- */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 18px 20px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  transition: border-color 0.18s var(--ease-out), transform 0.18s var(--ease-out),
+    box-shadow 0.18s var(--ease-out);
+}
+.metric:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-2);
+}
+
+.metric-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.metric-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+.metric-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--accent-tint);
+  color: var(--accent-deep);
+}
+.metric-value {
+  margin-top: 8px;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.metric-hint {
+  font-size: 12.5px;
+  color: var(--muted-2);
+}
+
+/* ---------- Dashboard grid: main table + side stack ---------- */
+.dash-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.dash-side {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ---------- Recent projects table ---------- */
+.card-table {
+  overflow: hidden;
+}
+
+.table-wrap {
+  margin-top: 14px;
+  overflow-x: auto;
+  padding: 0 20px 18px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.table th {
+  padding: 8px 12px 8px 0;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.table td {
+  padding: 14px 12px 14px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.table tbody tr {
+  transition: background 0.15s var(--ease-out);
+}
+.table tbody tr:hover {
+  background: var(--surface-sunken);
+}
+
+.project-name,
+.project-desc {
+  display: block;
+}
+.project-name {
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.project-desc {
+  margin-top: 2px;
+  max-width: 46ch;
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.deadline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.deadline svg {
+  color: var(--muted);
+}
+.deadline-relative {
+  display: block;
+  margin-top: 1px;
+  font-size: 11.5px;
+  color: var(--muted-2);
+}
+
+/* Progress bar */
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 140px;
+}
+.progress-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.5s var(--ease-out);
+}
+.progress-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- Task status card ---------- */
+.status-bar {
+  display: flex;
+  height: 10px;
+  margin: 18px 20px 0;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+.status-bar-seg {
+  height: 100%;
+  transition: width 0.5s var(--ease-out);
+}
+.status-bar-seg:first-child {
+  border-radius: 999px 0 0 999px;
+}
+.status-bar-seg:last-child {
+  border-radius: 0 999px 999px 0;
+}
+.status-bar-seg--pending {
+  background: var(--line-strong);
+}
+.status-bar-seg--progress {
+  background: var(--ink);
+}
+.status-bar-seg--done {
+  background: var(--accent);
+}
+
+.status-legend {
+  display: flex;
+  flex-direction: column;
+  margin: 14px 20px 18px;
+}
+.status-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.status-legend-row:last-child {
+  border-bottom: 0;
+}
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.status-dot--pending {
+  background: var(--line-strong);
+}
+.status-dot--progress {
+  background: var(--ink);
+}
+.status-dot--done {
+  background: var(--accent);
+}
+.status-legend-label {
+  flex: 1;
+  color: var(--ink-2);
+}
+.status-legend-value {
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Team strip ---------- */
+.team-list {
+  margin-top: 6px;
+  padding: 2px 20px 14px;
+}
+.team-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+}
+.avatar--sm {
+  width: 26px;
+  height: 26px;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+.team-row-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.team-row-role {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ---------- Skeleton (loading) ---------- */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--line);
+}
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+  transform: translateX(-100%);
+  animation: shimmer 1.4s var(--ease-out) infinite;
+}
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-title {
+  width: 240px;
+  height: 28px;
+}
+.skeleton-sub {
+  width: 300px;
+  height: 14px;
+  margin-top: 10px;
+}
+.skeleton-metric {
+  height: 108px;
+  border-radius: var(--radius);
+}
+.skeleton-panel {
+  height: 320px;
+  border-radius: var(--radius);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .dash-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .metrics {
+    gap: 12px;
+  }
+  .metric {
+    padding: 14px 16px 12px;
+  }
+  .metric-value {
+    font-size: 26px;
+  }
+  .table-wrap {
+    padding: 0 16px 14px;
+  }
+  .status-bar {
+    margin: 14px 16px 0;
+  }
+  .status-legend {
+    margin: 12px 16px 14px;
+  }
+  .team-list {
+    padding: 0 16px 10px;
+  }
+  .project-desc {
+    max-width: 30ch;
+  }
+}
+
+@media (max-width: 480px) {
+  .metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .table .deadline-col {
+    display: none;
+  }
+}
